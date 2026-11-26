@@ -13,7 +13,7 @@ import java.util.List;
 /**
  * A test user for staging.
  *
- * @param role        ADMIN, INSPECTOR, TEACHER, DEAN or STUDENT, in any letter case
+ * @param role        ADMIN, INSPECTOR, TEACHER, DEAN, STUDENT or EVENT_ORGANIZER, in any letter case
  * @param faculty     a faculty code such as FCST: required for TEACHER, DEAN and INSPECTOR, absent
  *                    otherwise (a student's faculty comes from the specialty)
  * @param permissions the exact permissions, by name; null gives the role's defaults, an empty

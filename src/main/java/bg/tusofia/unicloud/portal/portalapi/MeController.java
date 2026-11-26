@@ -120,7 +120,7 @@ public class MeController {
         }
         if (user.has(Permission.STAFF_CREATE)) {
             List<Map<String, Object>> roles = new ArrayList<>();
-            for (Role role : List.of(Role.TEACHER, Role.DEAN, Role.INSPECTOR, Role.ADMIN)) {
+            for (Role role : List.of(Role.TEACHER, Role.DEAN, Role.INSPECTOR, Role.EVENT_ORGANIZER, Role.ADMIN)) {
                 if (role != Role.ADMIN || user.role() == Role.ADMIN) {
                     roles.add(Hypermedia.choice(PortalUser.roleLabel(role), role.name()));
                 }

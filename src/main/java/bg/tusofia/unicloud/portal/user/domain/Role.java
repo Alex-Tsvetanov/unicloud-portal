@@ -1,7 +1,7 @@
 package bg.tusofia.unicloud.portal.user.domain;
 
 /**
- * The five roles, in the order the staging API lists them. The names are published in
+ * The six roles, in the order the staging API lists them. The names are published in
  * docs/sso.md (the {@code role} claim) and never change.
  */
 public enum Role {
@@ -34,6 +34,11 @@ public enum Role {
             Permission.STUDENT_PROFILE_READ_OWN,
             Permission.COURSE_OFFERING_READ,
             Permission.ENROLLMENT_REQUEST_CREATE
+    ),
+
+    // Organizes events: creates and changes their own. Belongs to no faculty (V8).
+    EVENT_ORGANIZER(
+            Permission.EVENT_CREATE_MODIFY
     );
 
     private final long defaultPermissions;

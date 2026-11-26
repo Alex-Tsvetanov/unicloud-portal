@@ -30,6 +30,7 @@ public record PortalUser(
             case TEACHER -> "Преподавател";
             case DEAN -> "Декан";
             case STUDENT -> "Студент";
+            case EVENT_ORGANIZER -> "Организатор на събития";
         };
     }
 

@@ -250,7 +250,7 @@ erDiagram
     varchar password_hash
     varchar first_name
     varchar last_name
-    varchar role "STUDENT TEACHER INSPECTOR ADMIN"
+    varchar role "STUDENT TEACHER DEAN INSPECTOR ADMIN EVENT_ORGANIZER"
     bigint permissions_mask "bits of user.domain.Permission"
     boolean enabled
   }

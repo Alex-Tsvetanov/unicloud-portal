@@ -206,8 +206,11 @@ class StagingToolsTests {
                 .andExpect(jsonPath("$.roleDefaults.DEAN[0]").value("COURSE_OFFERING_READ"))
                 .andExpect(jsonPath("$.roleDefaults.DEAN[1]").value("STUDENT_PROFILE_READ_FACULTY"))
                 .andExpect(jsonPath("$.roleDefaults.DEAN.length()").value(2))
-                .andExpect(jsonPath("$.permissions.length()").value(11))
-                .andExpect(jsonPath("$.permissions[10]").value("STUDENT_PROFILE_READ_FACULTY"));
+                .andExpect(jsonPath("$.roleDefaults.EVENT_ORGANIZER[0]").value("EVENT_CREATE_MODIFY"))
+                .andExpect(jsonPath("$.roleDefaults.EVENT_ORGANIZER.length()").value(1))
+                .andExpect(jsonPath("$.permissions.length()").value(15))
+                .andExpect(jsonPath("$.permissions[10]").value("STUDENT_PROFILE_READ_FACULTY"))
+                .andExpect(jsonPath("$.permissions[14]").value("LOST_ITEM_CREATE_MODIFY_ANY"));
     }
 
     @Test

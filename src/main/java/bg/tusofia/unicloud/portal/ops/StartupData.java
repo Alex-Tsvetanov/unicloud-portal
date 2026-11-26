@@ -155,6 +155,7 @@ public class StartupData implements ApplicationRunner {
             } else {
                 demoUser(Role.DEAN, "Декан", faculty, hash);
             }
+            demoUser(Role.EVENT_ORGANIZER, "Организатор", null, hash);
             User student = demoUser(Role.STUDENT, "Студент", null, hash);
             Specialty specialty = academicStructure.requireSpecialty("Компютърни науки", "demo specialty");
             students.save(Student.createNew(student.getId(), "DEMO" + student.getId(),

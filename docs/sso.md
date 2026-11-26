@@ -211,14 +211,14 @@ The claims are in the `id_token`, and `/userinfo` returns the same ones for the 
 | `given_name` | `profile` | `"Александър"` | |
 | `family_name` | `profile` | `"Стоянов"` | |
 | `name` | `profile` | `"Александър Стоянов"` | |
-| `role` | `unicloud` | `"STUDENT"` | Today one of `STUDENT`, `TEACHER`, `DEAN`, `INSPECTOR`, `ADMIN`. More may come |
+| `role` | `unicloud` | `"STUDENT"` | Today one of `STUDENT`, `TEACHER`, `DEAN`, `INSPECTOR`, `ADMIN`, `EVENT_ORGANIZER`. More may come |
 | `permissions` | `unicloud` | `["STUDENT_PROFILE_READ_OWN", "COURSE_OFFERING_READ", "ENROLLMENT_REQUEST_CREATE"]` | The portal's permission names, in a fixed order. More may come |
 | `faculty` | `unicloud` | `{"code": "FCST", "name": "Факултет по компютърни системи и технологии"}` | For students (through their specialty), teachers, deans and inspectors. Admins have none |
 | `student` | `unicloud` | `{"faculty_number": "121219001", "specialty": "Компютърни науки", "study_year": 2, "status": "ACTIVE"}` | Only for students. `status` is `ACTIVE`, `INTERRUPTED` or `GRADUATED` |
 
 **Unknown values mean no access.** The portal adds roles, permissions and claims over time. It never renames or removes one. Your code must accept a `role` or a permission it does not know, and grant nothing for it. Do not fail the login, and do not map it to a default role.
 
-**Who is who.** A teacher is `TEACHER`; the portal has no separate "professor". A dean (`DEAN`) leads one faculty and by default holds `STUDENT_PROFILE_READ_FACULTY` (the students of that faculty) and `COURSE_OFFERING_READ`. A faculty has at most one dean. The shared identifier of a course across UniCloud is its **course code**, for example `MATH1`.
+**Who is who.** A teacher is `TEACHER`; the portal has no separate "professor". A dean (`DEAN`) leads one faculty and by default holds `STUDENT_PROFILE_READ_FACULTY` (the students of that faculty) and `COURSE_OFFERING_READ`. A faculty has at most one dean. The shared identifier of a course across UniCloud is its **course code**, for example `MATH1`. An event organizer (`EVENT_ORGANIZER`) belongs to no faculty and by default holds `EVENT_CREATE_MODIFY` (their own events). `EVENT_CREATE_MODIFY_ANY` (any event), `CANTEEN_MENU_CREATE_MODIFY` and `LOST_ITEM_CREATE_MODIFY_ANY` are no role's default: they are granted to individual users.
 
 The ID token travels again in the logout URL (`id_token_hint`), where proxies may log it. That is one more reason to ask only for the scopes you use.
 
@@ -333,8 +333,9 @@ curl -X POST <staging>/api/v1/staging/users -H 'Content-Type: application/json' 
 | `INSPECTOR` | `STUDENT_CREATE`, `STUDENT_PROFILE_READ_ANY`, `COURSE_CREATE_MODIFY`, `COURSE_OFFERING_READ`, `COURSE_OFFERING_CREATE_MODIFY` |
 | `DEAN` | `STUDENT_PROFILE_READ_FACULTY`, `COURSE_OFFERING_READ` |
 | `ADMIN` | `STAFF_CREATE` |
+| `EVENT_ORGANIZER` | `EVENT_CREATE_MODIFY` |
 
-On staging any user can have any mix of the eleven permissions, whatever the role. A token carries the permissions the user had when it was issued, so log in again after changing them.
+On staging any user can have any mix of the fifteen permissions, whatever the role. A token carries the permissions the user had when it was issued, so log in again after changing them.
 
 ## Going to production
 
