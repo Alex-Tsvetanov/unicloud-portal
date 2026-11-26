@@ -12,7 +12,9 @@ async fn staging_api_keeps_the_java_shapes() {
     let p = start(Environment::Staging, &[]).await;
     let b = Browser::new(&p.base);
     let roles = b.get_with("/api/v1/staging/roles", &[]).await.json();
-    assert_eq!(roles["permissions"].as_array().unwrap().len(), 11);
+    assert_eq!(roles["permissions"].as_array().unwrap().len(), 15);
+    assert_eq!(roles["permissions"][14], "LOST_ITEM_CREATE_MODIFY_ANY");
+    assert_eq!(roles["roleDefaults"]["EVENT_ORGANIZER"], json!(["EVENT_CREATE_MODIFY"]));
     assert_eq!(roles["roleDefaults"]["ADMIN"], json!(["STAFF_CREATE"]));
     assert_eq!(
         roles["roleDefaults"]["DEAN"],

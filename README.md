@@ -100,6 +100,7 @@ You need Rust (stable), Node 22, Docker and Git.
    | Dean (FCST) | `dean.fcst@tu-sofia.bg` |
    | Inspector | `inspector.fcst@tu-sofia.bg` |
    | Admin | `admin@tu-sofia.bg` |
+   | Event organizer | `events@tu-sofia.bg` |
 
    The staging tools are at http://localhost:8090/staging.
 

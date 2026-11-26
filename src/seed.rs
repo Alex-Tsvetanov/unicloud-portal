@@ -58,6 +58,7 @@ async fn demo(st: &AppState, pw: &str) -> anyhow::Result<()> {
         ("dean.fcst@tu-sofia.bg", "Петя", "Колева", Role::Dean),
         ("inspector.fcst@tu-sofia.bg", "Стела", "Маринова", Role::Inspector),
         ("admin@tu-sofia.bg", "Админ", "Портал", Role::Admin),
+        ("events@tu-sofia.bg", "Елена", "Стоянова", Role::EventOrganizer),
     ];
     let mut teacher_ids = Vec::new();
     for (email, first, last, role) in staff {

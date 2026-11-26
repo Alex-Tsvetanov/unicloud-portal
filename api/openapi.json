@@ -961,7 +961,7 @@
         "type": "string",
         "description": "Today one of these. More may come: treat an unknown role as no access",
         "examples": ["STUDENT"],
-        "enum": ["STUDENT", "TEACHER", "DEAN", "INSPECTOR", "ADMIN"]
+        "enum": ["STUDENT", "TEACHER", "DEAN", "INSPECTOR", "ADMIN", "EVENT_ORGANIZER"]
       },
       "Permission": {
         "type": "string",
@@ -977,7 +977,11 @@
           "COURSE_OFFERING_CREATE_MODIFY",
           "ENROLLMENT_REQUEST_CREATE",
           "ENROLLMENT_REQUEST_ACCEPT_REJECT",
-          "STUDENT_PROFILE_READ_FACULTY"
+          "STUDENT_PROFILE_READ_FACULTY",
+          "EVENT_CREATE_MODIFY",
+          "EVENT_CREATE_MODIFY_ANY",
+          "CANTEEN_MENU_CREATE_MODIFY",
+          "LOST_ITEM_CREATE_MODIFY_ANY"
         ]
       },
       "Faculty": {

@@ -643,12 +643,12 @@ export interface components {
          * @description Today one of these. More may come: treat an unknown role as no access
          * @enum {string}
          */
-        Role: "STUDENT" | "TEACHER" | "DEAN" | "INSPECTOR" | "ADMIN";
+        Role: "STUDENT" | "TEACHER" | "DEAN" | "INSPECTOR" | "ADMIN" | "EVENT_ORGANIZER";
         /**
          * @description Lists are in this (bit) order. More may come
          * @enum {string}
          */
-        Permission: "STAFF_CREATE" | "STUDENT_CREATE" | "STUDENT_PROFILE_READ_OWN" | "STUDENT_PROFILE_READ_ANY" | "STUDENT_PROFILE_READ_ENROLLED" | "COURSE_CREATE_MODIFY" | "COURSE_OFFERING_READ" | "COURSE_OFFERING_CREATE_MODIFY" | "ENROLLMENT_REQUEST_CREATE" | "ENROLLMENT_REQUEST_ACCEPT_REJECT" | "STUDENT_PROFILE_READ_FACULTY";
+        Permission: "STAFF_CREATE" | "STUDENT_CREATE" | "STUDENT_PROFILE_READ_OWN" | "STUDENT_PROFILE_READ_ANY" | "STUDENT_PROFILE_READ_ENROLLED" | "COURSE_CREATE_MODIFY" | "COURSE_OFFERING_READ" | "COURSE_OFFERING_CREATE_MODIFY" | "ENROLLMENT_REQUEST_CREATE" | "ENROLLMENT_REQUEST_ACCEPT_REJECT" | "STUDENT_PROFILE_READ_FACULTY" | "EVENT_CREATE_MODIFY" | "EVENT_CREATE_MODIFY_ANY" | "CANTEEN_MENU_CREATE_MODIFY" | "LOST_ITEM_CREATE_MODIFY_ANY";
         Faculty: {
             code: string;
             name: string;

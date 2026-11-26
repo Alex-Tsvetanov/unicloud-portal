@@ -10,11 +10,19 @@ pub enum Role {
     Teacher,
     Dean,
     Student,
+    EventOrganizer,
 }
 
 impl Role {
     /// Display and listing order (staging tools)
-    pub const ALL: [Role; 5] = [Role::Admin, Role::Inspector, Role::Teacher, Role::Dean, Role::Student];
+    pub const ALL: [Role; 6] = [
+        Role::Admin,
+        Role::Inspector,
+        Role::Teacher,
+        Role::Dean,
+        Role::Student,
+        Role::EventOrganizer,
+    ];
 
     pub fn as_str(self) -> &'static str {
         match self {
@@ -23,6 +31,7 @@ impl Role {
             Role::Teacher => "TEACHER",
             Role::Dean => "DEAN",
             Role::Student => "STUDENT",
+            Role::EventOrganizer => "EVENT_ORGANIZER",
         }
     }
 
@@ -37,6 +46,7 @@ impl Role {
             Role::Teacher => "Преподавател",
             Role::Dean => "Декан",
             Role::Student => "Студент",
+            Role::EventOrganizer => "Организатор на събития",
         }
     }
 
@@ -54,6 +64,8 @@ impl Role {
             Role::Teacher => &[CourseOfferingRead, StudentProfileReadEnrolled, EnrollmentRequestAcceptReject],
             Role::Dean => &[StudentProfileReadFaculty, CourseOfferingRead],
             Role::Student => &[StudentProfileReadOwn, CourseOfferingRead, EnrollmentRequestCreate],
+            // Their own events. The *_ANY, canteen and lost-item permissions are no role's default.
+            Role::EventOrganizer => &[EventCreateModify],
         }
     }
 
@@ -81,11 +93,15 @@ pub enum Permission {
     EnrollmentRequestCreate = 8,
     EnrollmentRequestAcceptReject = 9,
     StudentProfileReadFaculty = 10,
+    EventCreateModify = 11,
+    EventCreateModifyAny = 12,
+    CanteenMenuCreateModify = 13,
+    LostItemCreateModifyAny = 14,
 }
 
 impl Permission {
     /// Bit order
-    pub const ALL: [Permission; 11] = [
+    pub const ALL: [Permission; 15] = [
         Permission::StaffCreate,
         Permission::StudentCreate,
         Permission::StudentProfileReadOwn,
@@ -97,6 +113,10 @@ impl Permission {
         Permission::EnrollmentRequestCreate,
         Permission::EnrollmentRequestAcceptReject,
         Permission::StudentProfileReadFaculty,
+        Permission::EventCreateModify,
+        Permission::EventCreateModifyAny,
+        Permission::CanteenMenuCreateModify,
+        Permission::LostItemCreateModifyAny,
     ];
 
     pub fn bit(self) -> i64 {
@@ -116,6 +136,10 @@ impl Permission {
             Permission::EnrollmentRequestCreate => "ENROLLMENT_REQUEST_CREATE",
             Permission::EnrollmentRequestAcceptReject => "ENROLLMENT_REQUEST_ACCEPT_REJECT",
             Permission::StudentProfileReadFaculty => "STUDENT_PROFILE_READ_FACULTY",
+            Permission::EventCreateModify => "EVENT_CREATE_MODIFY",
+            Permission::EventCreateModifyAny => "EVENT_CREATE_MODIFY_ANY",
+            Permission::CanteenMenuCreateModify => "CANTEEN_MENU_CREATE_MODIFY",
+            Permission::LostItemCreateModifyAny => "LOST_ITEM_CREATE_MODIFY_ANY",
         }
     }
 
@@ -152,6 +176,20 @@ mod tests {
         assert_eq!(Role::Teacher.default_mask(), 592);
         assert_eq!(Role::Student.default_mask(), 324);
         assert_eq!(Role::Dean.default_mask(), (1 << 10) | (1 << 6));
+        assert_eq!(Role::EventOrganizer.default_mask(), 1 << 11);
+    }
+
+    #[test]
+    fn every_permission_sits_at_its_own_bit() {
+        for (i, p) in Permission::ALL.into_iter().enumerate() {
+            assert_eq!(p.bit(), 1 << i, "{}", p.as_str());
+        }
+        assert_eq!(
+            Permission::parse("LOST_ITEM_CREATE_MODIFY_ANY"),
+            Some(Permission::LostItemCreateModifyAny)
+        );
+        assert_eq!(Role::parse("event_organizer"), Some(Role::EventOrganizer));
+        assert!(!Role::EventOrganizer.needs_faculty());
     }
 
     #[test]
